@@ -361,6 +361,10 @@ variable "repositories" {
       topics      = ["docker", "docker-compose", "homelab", "self-hosted"]
 
       # Every merge method stays allowed: Renovate auto-merges patch updates here.
+      # Native auto-merge ignores renovate/stability-days (not a required check),
+      # so renovate.json holds automerge PRs back with internalChecksFilter strict.
+      allow_auto_merge = true
+
       rulesets = {
         default_branch = {
           name = "default-branch-protection"
