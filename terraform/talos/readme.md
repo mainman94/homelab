@@ -33,7 +33,7 @@ flag from `TF_CLI_ARGS_apply`, set on the workspace by `terraform/tfe`.
 | --------------------- | --------- | ------------------------------ |
 | Talos Linux           | `v1.14.8` | `var.talos_version`            |
 | Machine config contract | `v1.14` | `var.machine_config_contract`  |
-| Kubernetes            | `v1.37.1` | `var.kubernetes_version`       |
+| Kubernetes            | `v1.37.4` | `var.kubernetes_version`       |
 | `siderolabs/talos`    | `~> 0.12.0` | `versions.tf`                |
 
 The provider constraint is `~> 0.12.0`, not `~> 0.12`. The provider is
@@ -47,9 +47,8 @@ an already-bootstrapped cluster, unlike `talos_machine_bootstrap` (see
 "Operations" below), so adding it fresh to state risks re-triggering
 bootstrap. Revisit once the provider documents a migration path.
 
-Kubernetes 1.37 is released and supported by Talos 1.14, which defaults to it.
-This stack stays on 1.36 because `kubernetes_version` is applied by
-`terraform apply`: bumping the minor upgrades the live cluster the moment the
+Talos 1.14 supports Kubernetes 1.33 to 1.37; this stack runs 1.37.
+`kubernetes_version` is applied by `terraform apply`: bumping the minor upgrades the live cluster the moment the
 apply lands. Do it deliberately, on its own, not as a side effect of another
 change.
 
