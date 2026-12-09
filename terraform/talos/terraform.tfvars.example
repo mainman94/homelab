@@ -4,8 +4,8 @@ cluster_vip      = "192.168.0.10"
 gateway          = "192.168.0.2"
 
 # Defaults live in variables.tf; override here only to pin something else.
-talos_version      = "v1.14.6"
-kubernetes_version = "v1.37.1"
+talos_version      = "v1.14.8"
+kubernetes_version = "v1.37.4"
 
 # Prefer /dev/disk/by-id/... over /dev/sdX: kernel device names are assigned in
 # discovery order and can move between boots.
