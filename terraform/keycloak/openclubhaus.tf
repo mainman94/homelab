@@ -92,6 +92,10 @@ data "keycloak_openid_client" "realm_management" {
   client_id = "realm-management"
 }
 
+# manage-realm is broad, but Keycloak's organization endpoints check exactly
+# that role; the backend creates/deletes one organization per club. The secret
+# only lives in OpenBao and the app pod, and the app pod's egress is limited to
+# auth.hauptmann.dev.
 resource "keycloak_openid_client_service_account_role" "och_backend" {
   for_each                = toset(["manage-users", "view-users", "manage-realm"])
   realm_id                = keycloak_realm.openclubhaus.id
