@@ -3,9 +3,13 @@ terraform {
   required_version = ">= 1.10.0"
 
   required_providers {
+    # shortcut: pocket-id/pocketid isn't on the registry yet (HCP Terraform
+    # publishing suspended 2026-12-09); the linux_amd64 zip is vendored in
+    # terraform.d/plugins for CI and the tfc-agent. Delete that folder once
+    # it's published. v3 talks only to Pocket ID v3.
     pocketid = {
-      source  = "Trozz/pocketid"
-      version = "~> 2.0"
+      source  = "pocket-id/pocketid"
+      version = "~> 3.0"
     }
     vault = {
       source  = "hashicorp/vault"
