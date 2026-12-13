@@ -24,6 +24,8 @@ repos:
         args: [--markdown-linebreak-ext=md]
       - id: check-added-large-files
         args: [--maxkb=512]
+        # vendored provider until pocket-id/pocketid reaches the registry
+        exclude: ^terraform/pocket-id/terraform\.d/plugins/
       - id: check-json
         # devcontainer.json is JSONC by spec — the format allows the
         # comments explaining each feature, which a strict JSON parser
