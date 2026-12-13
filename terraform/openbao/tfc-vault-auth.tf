@@ -27,7 +27,7 @@ locals {
     "backblaze"  = ["backblaze"]
     "pocket-id"  = ["pocket-id", "pocket-id-users"]
     "splunk"     = ["splunk"]
-    "keycloak"   = ["keycloak"]
+    "keycloak"   = ["keycloak", "openclubhaus"]
   }
 
   # TFC workspace name -> KV source paths it creates and writes itself
