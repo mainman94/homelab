@@ -14,3 +14,8 @@ output "notifier_client_secret" {
   value     = keycloak_openid_client.notifier.client_secret
   sensitive = true
 }
+
+output "openclubhaus_issuer_url" {
+  description = "Value for OCH_OIDC_ISSUER"
+  value       = "${var.keycloak_url}/realms/${keycloak_realm.openclubhaus.realm}"
+}
