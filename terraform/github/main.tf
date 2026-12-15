@@ -10,7 +10,7 @@ locals {
 
 module "repositories" {
   for_each = var.repositories
-  source   = "git::https://github.com/mainman94/homelab-terraform-modules.git//modules/github?ref=github-0.2.0"
+  source   = "git::https://github.com/mainman94/homelab-terraform-modules.git//modules/github?ref=github-0.3.0"
 
   name         = each.value.name
   description  = each.value.description
