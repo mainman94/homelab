@@ -127,6 +127,13 @@ locals {
       pkce_enabled  = true
       groups        = ["homelab"]
     }
+    paperless = {
+      name          = "Paperless"
+      callback_urls = ["https://paperless.hauptmann.dev/accounts/oidc/pocketid/login/callback/"]
+      launch_url    = "https://paperless.hauptmann.dev"
+      pkce_enabled  = true
+      groups        = ["homelab"]
+    }
   }
 }
 
