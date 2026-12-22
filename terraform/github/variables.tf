@@ -319,6 +319,20 @@ variable "repositories" {
       # Starts with a commit on main, so the default branch can be set.
       auto_init = true
     }
+    merge_gate = {
+      name        = "merge-gate"
+      description = "Central merge gate: judges bot PRs across the homelab repositories and enables auto-merge"
+      # Private for the same reason as renovate-runner: its logs name private
+      # repositories and the diffs it judges.
+      visibility = "private"
+      topics     = ["renovate", "homelab"]
+
+      has_projects = false
+      has_wiki     = false
+
+      # Starts with a commit on main, so the default branch can be set.
+      auto_init = true
+    }
     pp_portfolio_classifier = {
       name        = "pp-portfolio-classifier"
       description = "Portfolio classifier rewrite in Go"
