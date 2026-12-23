@@ -1,11 +1,11 @@
 terraform {
-  # >= 1.10: this stack uses an `ephemeral` block.
-  required_version = ">= 1.10.0"
+  # >= 1.11: this stack uses `ephemeral` blocks and write-only arguments.
+  required_version = ">= 1.11.0"
 
   required_providers {
     keycloak = {
       source  = "keycloak/keycloak"
-      version = "~> 5.9"
+      version = "~> 5.11" # password_wo in smtp_server
     }
     vault = {
       source  = "hashicorp/vault"
