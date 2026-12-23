@@ -3,8 +3,9 @@
 # (deploy/compose/keycloak/openclubhaus-realm.json), without the demo users.
 # The login theme ships in the keycloak-build image.
 
-# Holds KEYCLOAK_CLIENT_SECRET for och-backend. The same value reaches the app
-# through an ExternalSecret in multi-k8s-infra, so both sides read one source.
+# Holds KEYCLOAK_CLIENT_SECRET for och-backend and SMTP_PASSWORD for the mail
+# relay. The same values reach the app through ExternalSecrets in
+# multi-k8s-infra, so both sides read one source.
 ephemeral "vault_kv_secret_v2" "openclubhaus" {
   mount = "homelab"
   name  = "prod/openclubhaus"
@@ -19,10 +20,25 @@ resource "keycloak_realm" "openclubhaus" {
 
   ssl_required             = "external"
   registration_allowed     = false
-  reset_password_allowed   = false # no SMTP yet; flip once mail is configured
+  reset_password_allowed   = true
   login_with_email_allowed = true
   duplicate_emails_allowed = false
   organizations_enabled    = true
+
+  # Invitations and password resets. Contact form mail is sent by the app itself.
+  smtp_server {
+    host              = "smtp-relay.brevo.com"
+    port              = "587"
+    starttls          = true
+    from              = "noreply@hauptmann.dev"
+    from_display_name = "openclubhaus"
+
+    auth {
+      username            = var.openclubhaus_smtp_user
+      password_wo         = ephemeral.vault_kv_secret_v2.openclubhaus.data["SMTP_PASSWORD"]
+      password_wo_version = "1" # bump after rotating the value or changing host, sender or user
+    }
+  }
 
   internationalization {
     supported_locales = ["de", "en"]
@@ -94,8 +110,8 @@ data "keycloak_openid_client" "realm_management" {
 
 # manage-realm is broad, but Keycloak's organization endpoints check exactly
 # that role; the backend creates/deletes one organization per club. The secret
-# only lives in OpenBao and the app pod, and the app pod's egress is limited to
-# auth.hauptmann.dev.
+# only lives in OpenBao and the admin pods, which may reach auth.hauptmann.dev,
+# the mail relay and public websites on 80/443 (WordPress import, webhooks).
 resource "keycloak_openid_client_service_account_role" "och_backend" {
   for_each                = toset(["manage-users", "view-users", "manage-realm"])
   realm_id                = keycloak_realm.openclubhaus.id

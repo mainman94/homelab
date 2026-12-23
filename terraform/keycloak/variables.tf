@@ -15,3 +15,8 @@ variable "realm_name" {
   type        = string
   default     = "homelab"
 }
+
+variable "openclubhaus_smtp_user" {
+  description = "SMTP login of the mail relay (Brevo: Settings, SMTP). Not secret; same value as SMTP_USER in OpenBao prod/openclubhaus"
+  type        = string
+}
